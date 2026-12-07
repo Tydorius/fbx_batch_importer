@@ -1,37 +1,40 @@
 ## FBX Batch Importer
 
-# Godot 4.4 FBX Batch Importer & Texturer Tool
+# Godot 4.4–4.7 FBX Batch Importer & Texturer Tool
 
 ## Description
 
-This tool script for Godot Engine 4.4 automates the process of importing multiple FBX files from a specified directory, extracting the primary mesh from each, applying a material, generating a collision shape, and saving each textured mesh as a new `.tscn` scene file. The material can either be loaded from an existing Godot Material resource or automatically created from a set of provided textures (Albedo, Normal, Metal, Emission, Roughness).
+This tool script for Godot Engine 4.4.1–4.7.2 automates the process of importing multiple FBX files from a specified directory, extracting the meshes, applying a shared material, generating a collision shape, and saving each textured mesh as a new `.tscn` scene file. The material can either be loaded from an existing Godot Material resource (`StandardMaterial3D`, `ORMMaterial3D`, or `ShaderMaterial`) or automatically created from a set of provided textures (Albedo, Normal, Metal, Emission, Roughness).
 
-Originally, this only created a MeshInstance3D and created a scene with only the single object. Based on feedback, I have added additional functionality that uses the MeshInstance3D built in functions to automatically generate a collision mesh. The old functionality can be used through a new checkbox labeled 'Only Output Mesh TSCN'.
+Originally, this only created a `MeshInstance3D` and saved a scene with only the single object. It also supports automatically generating collision shapes via Godot's `MeshInstance3D` collision helpers. The legacy behavior can be toggled via the **Only Output Mesh TSCN** checkbox.
 
 ## Benefits
 
-This gets around some limitations on bulk importing FBX files from asset providers such as Synty. The end result is a tscn with only a single mesh inside. No animationplayers, no blank material 0, no hoping the fbx is configured to load an actual texture so you don't have to manually apply it yourself.
+This gets around some limitations on bulk importing static FBX files from asset providers such as Synty. Each generated `.tscn` contains clean mesh/collision nodes referencing your external material resource without `AnimationPlayer` clutter or blank default surface materials.
 
 ## Requirements
 
-* Godot Engine 4.4 or later.
-    * Note: Because of the addition of UIDs, this plugin expect 4.4 or later. It is untested on <4.4.
+* Godot Engine **4.4.1 through 4.7.2** (uses Godot 4.4+ `ResourceUID` support; backward compatible with 4.4.1).
 * A Godot project setup.
 
 ## Instructions
 
-1.  Add the folder fbx_bulk_conversion to your `addons` folder.
-2.  Add the addon to your project.
-3.  Under Project> Tools, select FBX Batch Importer
-4.  Select your material file for albedo / material. This can be an image file or .tres file.
-5.  If you are using image files, you can create a material with additional layers by populating the 'normal', 'metal', etc. fields with their corresponding files.
-6.  Select the material output folder if you are creating a material. If you are using a .tres file that is a complete 'material' and not a compressed texture 2D, you do not need to select this option.
-7.  If you only wish to process the material, you can use the "Process & Save Material" button once you've selected the files and the output destination.
-8.  Select the FBX source directory.
-9.  Select the output directory for your TSCN files.
-10. If you wish to only generate TSCN files containing a single MeshInstance3D, check the 'Only Output Mesh TSCN' checkbox.
-11. Otherwise, use the dropdown to select the type of mesh you wish to generate.
-12. Trigger the batch with the "Process FBX Files" button.
+1. Add the `fbx_batch_importer` folder to your project's `addons/` folder (e.g. `res://addons/fbx_batch_importer`).
+2. Enable **FBX Batch Conversion** in **Project -> Project Settings -> Plugins**.
+3. Under **Project -> Tools**, select **FBX Batch Importer...**.
+4. Select your Albedo texture or existing Material (`.tres`, `.material`, `.res`).
+5. If using image textures, optionally populate Normal, Metal, Emission, and Roughness maps (or enable Auto-fill to detect matching maps automatically, supporting both `Name_Albedo.png` -> `Name_Normal.png` and `Name.png` -> `Name_normal.png`).
+6. Select the material output folder if creating a new material.
+7. Optionally click **Process & Save Material** to generate only the `.material` resource.
+8. Select the FBX source directory and scene output directory.
+9. Configure **Only Output Mesh TSCN** and **Collision Shape** (`TRIMESH_COLLISION`, `SINGLE_CONVEX_COLLISION`, `SIMPLIFIED_CONVEX_COLLISION`, `MULTIPLE_CONVEX_COLLISION`), then click **Process FBX Files**.
+
+## Changelog (v1.1.0)
+
+* Compatible with **Godot 4.4.1 through 4.7.2** (`EditorInterface` singleton, sibling popup scene resolution, `.gd.uid` sidecars, strict GDScript typing).
+* Fixed external `.material` path assignment (`ResourceSaver.FLAG_CHANGE_PATH` + `take_over_path`) so generated `.tscn` files link external materials instead of embedding duplicates inline.
+* Fixed collision generation parameters (`create_convex_collision`) and recursive `.owner` assignment so generated `StaticBody3D`/`CollisionShape3D` nodes serialize into saved `.tscn` files.
+* Fixed `StandardMaterial3D.emission_energy_multiplier`, `ResourceUID.has_id()` safety, browse-button auto-fill triggering, `FileDialog` signal reuse, synchronous cleanup of temporary nodes, ancestor FBX transform preservation, multi-mesh FBX support, and scrollable non-modal window layout.
 
 ## Notes
 

@@ -5,54 +5,64 @@
 [node name="FBXBatchImporterPopup" type="Window"]
 title = "FBX Batch Importer"
 initial_position = 2
-size = Vector2i(700, 600)
-exclusive = true
+size = Vector2i(760, 660)
+min_size = Vector2i(620, 480)
 script = ExtResource("1_6p777")
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
-custom_minimum_size = Vector2(650, 450)
+[node name="MarginContainer" type="MarginContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
-custom_minimum_size = Vector2(625, 450)
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer"]
 layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 alignment = 1
 
-[node name="SettingsGrid" type="GridContainer" parent="CenterContainer/VBoxContainer"]
+[node name="SettingsGrid" type="GridContainer" parent="MarginContainer/ScrollContainer/VBoxContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
 columns = 3
 
-[node name="Spacer4" type="Control" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Spacer4" type="Control" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Label" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "FBX Batch Importer Settings"
 horizontal_alignment = 1
 
-[node name="Spacer5" type="Control" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Spacer5" type="Control" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="HSeparator" type="HSeparator" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="HSeparator" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="HSeparator8" type="HSeparator" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="HSeparator8" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="HSeparator9" type="HSeparator" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="HSeparator9" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="Verbosity" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Verbosity" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Verbosity:"
 
-[node name="VerbosityOptionButton" type="OptionButton" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="VerbosityOptionButton" type="OptionButton" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
+size_flags_horizontal = 3
 selected = 3
 item_count = 5
 popup/item_0/text = "NONE"
@@ -66,132 +76,141 @@ popup/item_3/id = 3
 popup/item_4/text = "DEBUG"
 popup/item_4/id = 4
 
-[node name="Spacer" type="Control" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Spacer" type="Control" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="Albedo" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Albedo" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Albedo/Material:"
 
-[node name="AlbedoLineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="AlbedoLineEdit" type="LineEdit" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="AlbedoBrowseButton" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="AlbedoBrowseButton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = ". . ."
 
-[node name="Spacer2" type="Control" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Spacer2" type="Control" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="AutoFillCheckBox" type="CheckBox" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="AutoFillCheckBox" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Auto-fill other texture paths from Albedo"
 
-[node name="Spacer3" type="Control" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Spacer3" type="Control" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="NormalMap" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="NormalMap" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Normal Map:"
 
-[node name="NormalLineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="NormalLineEdit" type="LineEdit" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="NormalBrowseButton" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="NormalBrowseButton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = ". . ."
 
-[node name="MetalMap" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="MetalMap" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Metal Map:"
 
-[node name="MetalLineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="MetalLineEdit" type="LineEdit" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="MetalBrowseButton" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="MetalBrowseButton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = ". . ."
 
-[node name="EmissionMap" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="EmissionMap" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Emission Map:"
 
-[node name="EmissionLineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="EmissionLineEdit" type="LineEdit" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="EmissionBrowseButton" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="EmissionBrowseButton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = ". . ."
 
-[node name="RoughnessMap" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="RoughnessMap" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Roughness Map:"
 
-[node name="RoughnessLineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="RoughnessLineEdit" type="LineEdit" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="RoughnessBrowseButton" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="RoughnessBrowseButton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = ". . ."
 
-[node name="HSeparator2" type="HSeparator" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="HSeparator2" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="HSeparator4" type="HSeparator" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="HSeparator4" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="HSeparator5" type="HSeparator" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="HSeparator5" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="FBXDirectory" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="FBXDirectory" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "FBX Directory:"
 
-[node name="FBXDirLineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="FBXDirLineEdit" type="LineEdit" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="FBXDirBrowseButton" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="FBXDirBrowseButton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = ". . ."
 
-[node name="MaterialDirectory" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="MaterialDirectory" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Material Output Directory:"
 
-[node name="MaterialDirLineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="MaterialDirLineEdit" type="LineEdit" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="MaterialDirBrowseButton" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="MaterialDirBrowseButton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = ". . ."
 
-[node name="OutputSceneDir" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="OutputSceneDir" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Scene Output Directory:"
 
-[node name="OutputSceneDirLineEdit" type="LineEdit" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="OutputSceneDirLineEdit" type="LineEdit" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
+size_flags_horizontal = 3
 
-[node name="OutputSceneDirBrowseButton" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="OutputSceneDirBrowseButton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = ". . ."
 
-[node name="Spacer8" type="Control" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Spacer8" type="Control" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="MeshOnlyToggle" type="CheckBox" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="MeshOnlyToggle" type="CheckBox" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Only Output Mesh TSCN"
 
-[node name="Spacer7" type="Control" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Spacer7" type="Control" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="CollisionShapeType" type="Label" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="CollisionShapeType" type="Label" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Collision Shape:"
 
-[node name="CollisionShapeTypeOptionButton" type="OptionButton" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="CollisionShapeTypeOptionButton" type="OptionButton" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
+size_flags_horizontal = 3
 selected = 1
 item_count = 4
 popup/item_0/text = "TRIMESH_COLLISION"
@@ -203,31 +222,32 @@ popup/item_2/id = 2
 popup/item_3/text = "MULTIPLE_CONVEX_COLLISION"
 popup/item_3/id = 3
 
-[node name="Spacer6" type="Control" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Spacer6" type="Control" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="HSeparator3" type="HSeparator" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="HSeparator3" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="HSeparator6" type="HSeparator" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="HSeparator6" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="HSeparator7" type="HSeparator" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="HSeparator7" type="HSeparator" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 
-[node name="PrepMaterialbutton" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="PrepMaterialbutton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Process & Save Material"
 
-[node name="ProcessFBXButton" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="ProcessFBXButton" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Process FBX Files"
 
-[node name="Close" type="Button" parent="CenterContainer/VBoxContainer/SettingsGrid"]
+[node name="Close" type="Button" parent="MarginContainer/ScrollContainer/VBoxContainer/SettingsGrid"]
 layout_mode = 2
 text = "Close"
 
 [node name="AlbedoFileDialog" type="FileDialog" parent="."]
+auto_translate_mode = 1
 title = "Open a File"
 ok_button_text = "Open"
 file_mode = 0
